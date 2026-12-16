@@ -6,7 +6,7 @@
 </p>
 
 <p align="center"><b>Shiekh Azmatulla</b> · AZZY · Backend Developer | Python, Django, DRF | PostgreSQL | DevOPS |  ML ENGINEER</p>
-<p align="center"><a href="https://entergym.in/"><img src="./assets/links/website.svg" alt="entergym.in" height="28"></a> <a href="mailto:shiekazmatulla@gmail.com"><img src="./assets/links/email.svg" alt="shiekazmatulla@gmail.com" height="28"></a></p>
+<p align="center"><img src="https://komarev.com/ghpvc/?username=SheikhAz&label=Profile%20views&color=30363D&style=for-the-badge" alt="Profile views" height="28"> <a href="https://entergym.in/"><img src="./assets/links/website.svg" alt="entergym.in" height="28"></a> <a href="mailto:shiekazmatulla@gmail.com"><img src="./assets/links/email.svg" alt="shiekazmatulla@gmail.com" height="28"></a></p>
 
 #### Comp script
 
