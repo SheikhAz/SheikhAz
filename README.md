@@ -1,7 +1,7 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/breakdown-hero-dark.svg">
-  <img alt="Shiekh Azmatulla: Backend Developer | Python, Django, DRF | PostgreSQL | AWS | Docker |  ML ENGINEER. A visual-effects shot breakdown: a city with one tower for every day of the last year, as tall as that day was busy, shown as wireframe, clay, normals and depth passes and then the final sunset beauty pass, with the name as the title. 1,121 contributions on 214 active days." src="./assets/breakdown-hero-light.svg" width="100%">
+  <img alt="Shiekh Azmatulla: Backend Developer | Python, Django, DRF | PostgreSQL | DevOPS |  ML ENGINEER. A visual-effects shot breakdown: a city with one tower for every day of the last year, as tall as that day was busy, shown as wireframe, clay, normals and depth passes and then the final sunset beauty pass, with the name as the title. 1,121 contributions on 214 active days." src="./assets/breakdown-hero-light.svg" width="100%">
 </picture>
 </p>
 
