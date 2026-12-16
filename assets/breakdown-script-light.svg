@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-label="Comp script for Shiekh Azmatulla: the last year as the background plate (1,121 contributions over 214 active days), with Movie-Recommendation-System, Smart-AI-Face-Attendance-System, Machine-Learning-Models, BrewCast-Machine-Learning-Model merged over it, then graded, written out and viewed. Render log: longest streak 63 days, longest break 18 days, 1 follower, 2 stars. Languages: Jupyter Notebook 64%, Python 10%, HTML 10%, JavaScript 8%, CSS 6%, TypeScript 1%.">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-label="Comp script for Shiekh Azmatulla: the last year as the background plate (1,121 contributions over 214 active days), with Machine-Learning-Models, BrewCast-Machine-Learning-Model, Toronto-ferry-demand-forecasting, CloudKeeper merged over it, then graded, written out and viewed. Render log: longest streak 63 days, longest break 18 days, 1 follower, 2 stars. Languages: Jupyter Notebook 64%, Python 10%, HTML 10%, JavaScript 8%, CSS 6%, TypeScript 1%.">
 <style>
 .pop{animation:pop .5s cubic-bezier(0.16, 1, 0.3, 1) both}
 .wireIn{stroke-dasharray:1;animation:wireIn .5s ease-out both}
@@ -18,7 +18,7 @@
   <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#000000" fill-opacity="0.08"/></pattern>
   <linearGradient id="cyc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f2ee"/><stop offset=".78" stop-color="#dcd9d2"/><stop offset="1" stop-color="#cfcbc2"/></linearGradient>
   <linearGradient id="plateSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fbbd6"/><stop offset="0.3" stop-color="#c3d4e4"/><stop offset="0.45" stop-color="#e6e9ea"/><stop offset="0.55" stop-color="#f5ecdc"/><stop offset="0.6" stop-color="#fff6e2"/><stop offset=".6" stop-color="#b9c6d2"/><stop offset="1" stop-color="#8ea1b4"/></linearGradient>
-  <radialGradient id="mt0" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#eeb591"/><stop offset=".45" stop-color="#da5b0b"/><stop offset="1" stop-color="#622905"/></radialGradient><radialGradient id="mt1" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#a4c0d7"/><stop offset=".45" stop-color="#3572a5"/><stop offset="1" stop-color="#18334a"/></radialGradient><radialGradient id="mt2" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#eeb591"/><stop offset=".45" stop-color="#da5b0b"/><stop offset="1" stop-color="#622905"/></radialGradient><radialGradient id="mt3" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#a4c0d7"/><stop offset=".45" stop-color="#3572a5"/><stop offset="1" stop-color="#18334a"/></radialGradient>
+  <radialGradient id="mt0" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#eeb591"/><stop offset=".45" stop-color="#da5b0b"/><stop offset="1" stop-color="#622905"/></radialGradient><radialGradient id="mt1" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#a4c0d7"/><stop offset=".45" stop-color="#3572a5"/><stop offset="1" stop-color="#18334a"/></radialGradient><radialGradient id="mt2" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#a4c0d7"/><stop offset=".45" stop-color="#3572a5"/><stop offset="1" stop-color="#18334a"/></radialGradient><radialGradient id="mt3" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#f9f1b5"/><stop offset=".45" stop-color="#f1e05a"/><stop offset="1" stop-color="#6c6528"/></radialGradient>
   <clipPath id="lg0"><rect class="type" style="animation-delay:1.6s;animation-timing-function:steps(38)" x="40" y="449" width="254.8" height="18"/></clipPath><clipPath id="lg1"><rect class="type" style="animation-delay:1.92s;animation-timing-function:steps(47)" x="40" y="471" width="314.2" height="18"/></clipPath><clipPath id="lg2"><rect class="type" style="animation-delay:2.24s;animation-timing-function:steps(55)" x="40" y="493" width="367" height="18"/></clipPath><clipPath id="lg3"><rect class="type" style="animation-delay:2.56s;animation-timing-function:steps(52)" x="40" y="515" width="347.2" height="18"/></clipPath><clipPath id="lg4"><rect class="type" style="animation-delay:2.88s;animation-timing-function:steps(42)" x="40" y="537" width="281.2" height="18"/></clipPath><clipPath id="lg5"><rect class="type" style="animation-delay:3.2s;animation-timing-function:steps(30)" x="40" y="559" width="202" height="18"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
@@ -51,8 +51,8 @@
 <rect x="287" y="92" width="124" height="102" rx="5" fill="#d9dce3"/>
 <g clip-path="url(#st1)"><rect x="291" y="96" width="116" height="58" fill="url(#cyc)"/><ellipse cx="352" cy="143.4" rx="20" ry="3.4" fill="#000000" opacity="0.22"/><circle cx="349" cy="126.4" r="16" fill="url(#mt0)"/><ellipse cx="343" cy="119.4" rx="2.4" ry="1.7" fill="#ffffff" opacity=".85"/></g>
 <clipPath id="st1"><rect x="291" y="96" width="116" height="58" rx="2"/></clipPath>
-<text x="349" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1c1b18">Movie-Recommend…</text>
-<text x="349" y="185" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#1c1b18" fill-opacity=".62">Jupyter Notebook</text>
+<text x="349" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1c1b18">Machine-Learnin…</text>
+<text x="349" y="185" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#1c1b18" fill-opacity=".62">Jupyter Notebook ·…</text>
 </g><g class="pop" style="animation-delay:0.5s">
 <rect x="321" y="223" width="60" height="28" rx="5" fill="#000000" opacity="0.12"/>
 <rect x="319" y="221" width="60" height="30" rx="5" fill="#b9d2f2"/>
@@ -62,8 +62,8 @@
 <rect x="384" y="278" width="124" height="102" rx="5" fill="#d9dce3"/>
 <g clip-path="url(#st2)"><rect x="388" y="282" width="116" height="58" fill="url(#cyc)"/><ellipse cx="449" cy="329.4" rx="20" ry="3.4" fill="#000000" opacity="0.22"/><path d="M446 296.4l13 6l-13 6l-13 -6z" fill="#a4c0d7"/><path d="M433 302.4l13 6v19l-13 -6z" fill="#3572a5"/><path d="M459 302.4l-13 6v19l13 -6z" fill="#18334a"/></g>
 <clipPath id="st2"><rect x="388" y="282" width="116" height="58" rx="2"/></clipPath>
-<text x="446" y="356" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1c1b18">Smart-AI-Face-A…</text>
-<text x="446" y="371" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#1c1b18" fill-opacity=".62">Python</text>
+<text x="446" y="356" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1c1b18">BrewCast-Machin…</text>
+<text x="446" y="371" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#1c1b18" fill-opacity=".62">Python · ★ 1</text>
 </g><g class="pop" style="animation-delay:0.7s">
 <rect x="418" y="223" width="60" height="28" rx="5" fill="#000000" opacity="0.12"/>
 <rect x="416" y="221" width="60" height="30" rx="5" fill="#b9d2f2"/>
@@ -71,10 +71,10 @@
 </g><g class="pop" style="animation-delay:0.8s">
 <rect x="484" y="95" width="124" height="102" rx="5" fill="#000000" opacity="0.12"/>
 <rect x="482" y="92" width="124" height="102" rx="5" fill="#d9dce3"/>
-<g clip-path="url(#st3)"><rect x="486" y="96" width="116" height="58" fill="url(#cyc)"/><ellipse cx="547" cy="143.4" rx="20" ry="3.4" fill="#000000" opacity="0.22"/><linearGradient id="mtc2"><stop offset="0" stop-color="#ae4909"/><stop offset=".3" stop-color="#eeb591"/><stop offset=".55" stop-color="#da5b0b"/><stop offset="1" stop-color="#622905"/></linearGradient><path d="M531 112.4V139.4a13 4 0 0 0 26 0V112.4z" fill="url(#mtc2)"/><ellipse cx="544" cy="112.4" rx="13" ry="4" fill="#eeb591"/></g>
+<g clip-path="url(#st3)"><rect x="486" y="96" width="116" height="58" fill="url(#cyc)"/><ellipse cx="547" cy="143.4" rx="20" ry="3.4" fill="#000000" opacity="0.22"/><linearGradient id="mtc2"><stop offset="0" stop-color="#2a5b84"/><stop offset=".3" stop-color="#a4c0d7"/><stop offset=".55" stop-color="#3572a5"/><stop offset="1" stop-color="#18334a"/></linearGradient><path d="M531 112.4V139.4a13 4 0 0 0 26 0V112.4z" fill="url(#mtc2)"/><ellipse cx="544" cy="112.4" rx="13" ry="4" fill="#a4c0d7"/></g>
 <clipPath id="st3"><rect x="486" y="96" width="116" height="58" rx="2"/></clipPath>
-<text x="544" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1c1b18">Machine-Learnin…</text>
-<text x="544" y="185" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#1c1b18" fill-opacity=".62">Jupyter Notebook ·…</text>
+<text x="544" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1c1b18">Toronto-ferry-d…</text>
+<text x="544" y="185" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#1c1b18" fill-opacity=".62">Python</text>
 </g><g class="pop" style="animation-delay:0.8s">
 <rect x="516" y="223" width="60" height="28" rx="5" fill="#000000" opacity="0.12"/>
 <rect x="514" y="221" width="60" height="30" rx="5" fill="#b9d2f2"/>
@@ -82,10 +82,10 @@
 </g><g class="pop" style="animation-delay:1s">
 <rect x="581" y="281" width="124" height="102" rx="5" fill="#000000" opacity="0.12"/>
 <rect x="579" y="278" width="124" height="102" rx="5" fill="#d9dce3"/>
-<g clip-path="url(#st4)"><rect x="583" y="282" width="116" height="58" fill="url(#cyc)"/><ellipse cx="644" cy="329.4" rx="20" ry="3.4" fill="#000000" opacity="0.22"/><g transform="translate(639 315.4)" fill="url(#mt3)"><path d="M-12 -2c-9 -3 -11 9 -2 9" fill="none" stroke="#3572a5" stroke-width="2.6"/><path d="M11 3c7 0 8 -9 13 -12l1.6 1.4c-4 4 -5 13 -14 13z"/><ellipse cy="1" rx="14" ry="11"/><ellipse cy="-9.5" rx="8" ry="2.4" fill="#a4c0d7"/><circle cy="-12.4" r="2" fill="#a4c0d7"/></g><ellipse cx="633" cy="310.4" rx="2.2" ry="1.5" fill="#ffffff" opacity=".85"/></g>
+<g clip-path="url(#st4)"><rect x="583" y="282" width="116" height="58" fill="url(#cyc)"/><ellipse cx="644" cy="329.4" rx="20" ry="3.4" fill="#000000" opacity="0.22"/><g transform="translate(639 315.4)" fill="url(#mt3)"><path d="M-12 -2c-9 -3 -11 9 -2 9" fill="none" stroke="#f1e05a" stroke-width="2.6"/><path d="M11 3c7 0 8 -9 13 -12l1.6 1.4c-4 4 -5 13 -14 13z"/><ellipse cy="1" rx="14" ry="11"/><ellipse cy="-9.5" rx="8" ry="2.4" fill="#f9f1b5"/><circle cy="-12.4" r="2" fill="#f9f1b5"/></g><ellipse cx="633" cy="310.4" rx="2.2" ry="1.5" fill="#ffffff" opacity=".85"/></g>
 <clipPath id="st4"><rect x="583" y="282" width="116" height="58" rx="2"/></clipPath>
-<text x="641" y="356" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1c1b18">BrewCast-Machin…</text>
-<text x="641" y="371" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#1c1b18" fill-opacity=".62">Python · ★ 1</text>
+<text x="641" y="356" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1c1b18">CloudKeeper</text>
+<text x="641" y="371" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#1c1b18" fill-opacity=".62">JavaScript</text>
 </g><g class="pop" style="animation-delay:1s">
 <rect x="613" y="223" width="60" height="28" rx="5" fill="#000000" opacity="0.12"/>
 <rect x="611" y="221" width="60" height="30" rx="5" fill="#b9d2f2"/>
