@@ -13,7 +13,7 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/breakdown-script-dark.svg">
-  <img alt="Comp script: the last year is the background plate, frames 1001 to 1365, with Machine-Learning-Models, BrewCast-Machine-Learning-Model, Toronto-ferry-demand-forecasting, CloudKeeper merged over it, then graded, written out as v214 and viewed. Render log: 1,121 contributions on 214 active days, longest streak 63 days, longest break 18 days, peak day June 25 with 19, 1 followers, 2 stars, on GitHub since 2024. Languages: Jupyter Notebook 64%, Python 10%, HTML 10%, JavaScript 8%, CSS 6%, TypeScript 1%." src="./assets/breakdown-script-light.svg" width="100%">
+  <img alt="Comp script: the last year is the background plate, frames 1001 to 1365, with Machine-Learning-Models, BrewCast-Machine-Learning-Model, Toronto-ferry-demand-forecasting, CloudKeeper merged over it, then graded, written out as v214 and viewed. Render log: 1,144 contributions on 214 active days, longest streak 63 days, longest break 18 days, peak day June 25 with 19, 1 followers, 2 stars, on GitHub since 2024. Languages: Jupyter Notebook 64%, Python 10%, HTML 10%, JavaScript 8%, CSS 6%, TypeScript 1%." src="./assets/breakdown-script-light.svg" width="100%">
 </picture>
 </p>
 
