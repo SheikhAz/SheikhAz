@@ -2,7 +2,7 @@ name: Update render log
 
 on:
   schedule:
-    - cron: "0 */6 * * *"   # every 6 hours (UTC)
+    - cron: "30 18 * * *"
   workflow_dispatch:         # manual run from the Actions tab
   push:
     branches: [main]
