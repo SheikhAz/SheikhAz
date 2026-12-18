@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Refresh live GitHub contribution stats.
+"""Keep the "render log" of the profile README up to date.
 
-Fetches the contribution calendar for a user, then:
-  1. rewrites the <!--CONTRIB-->...<!--/CONTRIB--> marker in README.md
-  2. renders assets/live-stats.svg (light/dark aware stat card)
+Fetches your GitHub contribution calendar, followers and stars, then rewrites
+the render-log numbers in:
+  - assets/breakdown-script-dark.svg
+  - assets/breakdown-script-light.svg
+  - README.md (the image description of the Comp script picture)
 
-Standard library only. Run from the repo root, or pass --root.
-Needs GH_TOKEN in the environment (unless --sample is used for testing).
+Nothing else is touched. Standard library only.
+Run from the repo root (or pass --root). Needs GH_TOKEN in the environment,
+unless --sample is used for offline testing.
 """
 import argparse
 import json
@@ -14,13 +17,25 @@ import os
 import re
 import sys
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
-from html import escape
+from datetime import datetime, timedelta, timezone, date
 from pathlib import Path
+
+SVG_FILES = [
+    "assets/breakdown-script-dark.svg",
+    "assets/breakdown-script-light.svg",
+]
+README = "README.md"
+CHAR_W = 6.7          # width of one monospace character at font-size 11
+PREFIX = 9            # "[render] " or nine spaces in front of every log line
 
 QUERY = """
 query($login: String!) {
   user(login: $login) {
+    createdAt
+    followers { totalCount }
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+      nodes { stargazerCount }
+    }
     contributionsCollection {
       contributionCalendar {
         totalContributions
@@ -32,187 +47,210 @@ query($login: String!) {
 """
 
 
-def fetch_calendar(login, token):
+def die(msg):
+    sys.exit(f"ERROR: {msg}")
+
+
+def plural(n, word):
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+# ---------------------------------------------------------------- fetching
+
+def fetch(login, token):
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=json.dumps({"query": QUERY, "variables": {"login": login}}).encode(),
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "profile-stats-updater",
+            "User-Agent": "profile-render-log",
         },
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         payload = json.load(resp)
     if payload.get("errors"):
-        sys.exit(f"GraphQL error: {payload['errors']}")
+        die(f"GraphQL error: {payload['errors']}")
     user = (payload.get("data") or {}).get("user")
     if not user:
-        sys.exit(f"User '{login}' not found")
-    return user["contributionsCollection"]["contributionCalendar"]
+        die(f"user '{login}' not found")
+    return {
+        "calendar": user["contributionsCollection"]["contributionCalendar"],
+        "followers": user["followers"]["totalCount"],
+        "stars": sum(n["stargazerCount"] for n in user["repositories"]["nodes"]),
+        "since": int(user["createdAt"][:4]),
+    }
 
 
-def compute_stats(cal):
-    # Runner clock is UTC; +1 day keeps "today" for timezones ahead of UTC (e.g. IST).
+# ----------------------------------------------------------------- numbers
+
+def compute(data):
+    cal = data["calendar"]
+    # Runner clock is UTC; +1 day keeps "today" for timezones ahead of UTC (IST).
     limit = datetime.now(timezone.utc).date() + timedelta(days=1)
-
-    weeks, days = [], []
-    for week in cal["weeks"]:
-        counts = []
-        for d in week["contributionDays"]:
-            dt = date.fromisoformat(d["date"])
-            if dt <= limit:
-                days.append((dt, d["contributionCount"]))
-                counts.append(d["contributionCount"])
-        if counts:
-            weeks.append(sum(counts))
-    days.sort()
+    days = sorted(
+        (date.fromisoformat(d["date"]), d["contributionCount"])
+        for w in cal["weeks"]
+        for d in w["contributionDays"]
+        if date.fromisoformat(d["date"]) <= limit
+    )
+    end = days[-1][0]
+    start = end - timedelta(days=364)           # frames 1001..1365 = 365 days
+    days = [x for x in days if x[0] >= start]
 
     active = sum(1 for _, c in days if c > 0)
 
     longest_streak = streak = 0
     longest_break = brk = 0
-    seen_active = False
+    seen = False
     for _, c in days:
         if c > 0:
-            seen_active = True
+            seen = True
             streak += 1
             brk = 0
         else:
             streak = 0
-            if seen_active:
+            if seen:
                 brk += 1
         longest_streak = max(longest_streak, streak)
         longest_break = max(longest_break, brk)
 
-    # Current streak: today may still be empty, so don't punish it.
-    rev = list(reversed(days))
-    i = 1 if rev and rev[0][1] == 0 else 0
-    current = 0
-    while i < len(rev) and rev[i][1] > 0:
-        current += 1
-        i += 1
-
     peak_date, peak_count = max(days, key=lambda x: (x[1], x[0]))
+    frame = min(max(1001 + (peak_date - start).days, 1001), 1365)
 
     return {
         "total": cal["totalContributions"],
         "active": active,
         "longest_streak": longest_streak,
         "longest_break": longest_break,
-        "current_streak": current,
         "peak_date": peak_date,
         "peak_count": peak_count,
-        "weeks": weeks,
-        "updated": days[-1][0],
+        "peak_frame": frame,
+        "followers": data["followers"],
+        "stars": data["stars"],
+        "since": data["since"],
     }
 
 
-def render_svg(s):
-    W, H, M = 760, 230, 20
-    tile_w, gap, tile_h, tile_y = 136, 10, 66, 52
-    tiles = [
-        (f"{s['total']:,}", "contributions"),
-        (f"{s['active']:,}", "active days"),
-        (f"{s['current_streak']} d", "current streak"),
-        (f"{s['longest_streak']} d", "longest streak"),
-        (
-            f"{s['peak_count']}",
-            f"peak · {s['peak_date']:%b} {s['peak_date'].day}",
-        ),
-    ]
+# ------------------------------------------------------------ text helpers
 
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" '
-        f'height="{H}" role="img" aria-label="GitHub contributions in the last year: '
-        f'{s["total"]:,} contributions on {s["active"]} active days, longest streak '
-        f'{s["longest_streak"]} days, current streak {s["current_streak"]} days.">',
-        "<style>"
-        "text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}"
-        ".t{font-size:14px;font-weight:600}.m{font-size:11px}.v{font-size:22px;font-weight:700}"
-        ".bg{fill:#ffffff;stroke:#d0d7de}.card{fill:#f6f8fa;stroke:#d0d7de}"
-        ".t,.v{fill:#1f2328}.m{fill:#656d76}.bar{fill:#2da44e}.bar0{fill:#aceebb}"
-        "@media (prefers-color-scheme:dark){"
-        ".bg{fill:#0d1117;stroke:#30363d}.card{fill:#161b22;stroke:#30363d}"
-        ".t,.v{fill:#e6edf3}.m{fill:#8b949e}.bar{fill:#3fb950}.bar0{fill:#0e4429}}"
-        "</style>",
-        f'<rect class="bg" x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12"/>',
-        f'<text class="t" x="{M}" y="32">Contributions · last 12 months</text>',
-        f'<text class="m" x="{W-M}" y="32" text-anchor="end">updated {s["updated"]:%Y-%m-%d}</text>',
-    ]
+def log_lines(s):
+    """The four editable lines of the render log, keyed by clip-path number."""
+    return {
+        1: f"{s['total']:,} {'contribution' if s['total'] == 1 else 'contributions'} on {plural(s['active'], 'active day')}",
+        2: f"longest streak {plural(s['longest_streak'], 'day')} · longest break {plural(s['longest_break'], 'day')}",
+        3: f"peak frame {s['peak_frame']} · {s['peak_date'].day} {s['peak_date'].strftime('%b').upper()}"
+           f" · {s['peak_count']} {'contribution' if s['peak_count'] == 1 else 'contributions'}",
+        4: f"{plural(s['followers'], 'follower')} · {plural(s['stars'], 'star')} · since {s['since']}",
+    }
 
-    for idx, (value, label) in enumerate(tiles):
-        x = M + idx * (tile_w + gap)
-        out.append(
-            f'<rect class="card" x="{x}" y="{tile_y}" width="{tile_w}" height="{tile_h}" rx="8"/>'
-            f'<text class="v" x="{x+14}" y="{tile_y+32}">{escape(value)}</text>'
-            f'<text class="m" x="{x+14}" y="{tile_y+52}">{escape(label)}</text>'
+
+LINE_PATTERNS = {
+    1: re.compile(r"[\d,]+ contributions? on \d+ active days?"),
+    2: re.compile(r"longest streak \d+ days? · longest break \d+ days?"),
+    3: re.compile(r"peak frame \d+ · \d+ [A-Z]{3} · \d+ contributions?"),
+    4: re.compile(r"\d+ followers? · \d+ stars? · since \d{4}"),
+}
+
+
+def sub_once(pattern, repl, text, what):
+    new, n = pattern.subn(lambda _m: repl, text)
+    if n != 1:
+        die(f"expected exactly 1 match for {what}, found {n}")
+    return new
+
+
+def patch_svg(svg, s):
+    lines = log_lines(s)
+    for idx, pattern in LINE_PATTERNS.items():
+        text = lines[idx]
+        svg = sub_once(pattern, text, svg, f"render log line {idx}")
+        # The typewriter animation reveals the line through a clip-path that
+        # is sized to the text, so resize it to the new text length.
+        chars = PREFIX + len(text)
+        clip = re.compile(
+            rf'(<clipPath id="lg{idx}"><rect class="type" style="animation-delay:[\d.]+s;'
+            rf'animation-timing-function:steps\()\d+(\)" x="40" y="\d+" width=")[\d.]+(")'
         )
+        svg, n = clip.subn(lambda m: f"{m.group(1)}{chars}{m.group(2)}{round(chars * CHAR_W, 1)}{m.group(3)}", svg)
+        if n != 1:
+            die(f"clip-path lg{idx} not found")
 
-    # Weekly activity bars
-    weeks = s["weeks"]
-    chart_x, chart_w = M, W - 2 * M
-    base_y, max_h = H - 18, 52
-    n = max(len(weeks), 1)
-    slot = chart_w / n
-    bar_w = max(slot - 3, 2)
-    peak_week = max(weeks) or 1
-    for i, total in enumerate(weeks):
-        h = max(total / peak_week * max_h, 2)
-        cls = "bar" if total > 0 else "bar0"
-        x = chart_x + i * slot
-        out.append(
-            f'<rect class="{cls}" x="{x:.1f}" y="{base_y - h:.1f}" width="{bar_w:.1f}" '
-            f'height="{h:.1f}" rx="1.5"><title>{total} contributions</title></rect>'
-        )
-    out.append(
-        f'<text class="m" x="{M}" y="{H-4}">oldest week</text>'
-        f'<text class="m" x="{W-M}" y="{H-4}" text-anchor="end">this week</text>'
+    # Accessibility label at the top of the SVG
+    svg = sub_once(
+        re.compile(r"[\d,]+ contributions? over \d+ active days?"),
+        f"{s['total']:,} contributions over {plural(s['active'], 'active day')}",
+        svg, "aria-label contributions",
     )
-    out.append("</svg>")
-    return "\n".join(out)
+    svg = sub_once(
+        re.compile(r"Render log: longest streak \d+ days?, longest break \d+ days?, \d+ followers?, \d+ stars?"),
+        f"Render log: longest streak {plural(s['longest_streak'], 'day')}, "
+        f"longest break {plural(s['longest_break'], 'day')}, "
+        f"{plural(s['followers'], 'follower')}, {plural(s['stars'], 'star')}",
+        svg, "aria-label render log",
+    )
+    return svg
 
 
-def update_readme(path, total):
-    if not path.exists():
-        print(f"README not found at {path}, skipping", file=sys.stderr)
-        return
-    text = path.read_text(encoding="utf-8")
-    pattern = re.compile(r"(<!--CONTRIB-->).*?(<!--/CONTRIB-->)", re.S)
-    if not pattern.search(text):
-        print("CONTRIB markers not found in README, skipping", file=sys.stderr)
-        return
-    path.write_text(pattern.sub(rf"\g<1>{total:,}\g<2>", text), encoding="utf-8")
+def patch_readme(text, s):
+    return sub_once(
+        re.compile(
+            r"[\d,]+ contributions? on \d+ active days?, longest streak \d+ days?, "
+            r"longest break \d+ days?, peak day [A-Za-z]+ \d+ with \d+, "
+            r"\d+ followers?, \d+ stars?, on GitHub since \d{4}"
+        ),
+        f"{s['total']:,} contributions on {plural(s['active'], 'active day')}, "
+        f"longest streak {plural(s['longest_streak'], 'day')}, "
+        f"longest break {plural(s['longest_break'], 'day')}, "
+        f"peak day {s['peak_date']:%B} {s['peak_date'].day} with {s['peak_count']}, "
+        f"{plural(s['followers'], 'follower')}, {plural(s['stars'], 'star')}, "
+        f"on GitHub since {s['since']}",
+        text, "README render log",
+    )
+
+
+def write_if_changed(path, new):
+    old = path.read_text(encoding="utf-8")
+    if old != new:
+        path.write_text(new, encoding="utf-8")
+        return True
+    return False
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", default=os.environ.get("GH_USER", "SheikhAz"))
     ap.add_argument("--root", default=".")
-    ap.add_argument("--sample", help="JSON calendar file for offline testing")
+    ap.add_argument("--sample", help="JSON file with the same shape as the API data (testing)")
     args = ap.parse_args()
 
     if args.sample:
-        cal = json.loads(Path(args.sample).read_text())
+        data = json.loads(Path(args.sample).read_text())
     else:
         token = os.environ.get("GH_TOKEN")
         if not token:
-            sys.exit("GH_TOKEN is not set")
-        cal = fetch_calendar(args.user, token)
+            die("GH_TOKEN is not set")
+        data = fetch(args.user, token)
 
-    stats = compute_stats(cal)
-
+    stats = compute(data)
     root = Path(args.root)
-    (root / "assets").mkdir(parents=True, exist_ok=True)
-    (root / "assets" / "live-stats.svg").write_text(render_svg(stats), encoding="utf-8")
-    update_readme(root / "README.md", stats["total"])
+
+    changed = []
+    for rel in SVG_FILES:
+        p = root / rel
+        if write_if_changed(p, patch_svg(p.read_text(encoding="utf-8"), stats)):
+            changed.append(rel)
+    p = root / README
+    if write_if_changed(p, patch_readme(p.read_text(encoding="utf-8"), stats)):
+        changed.append(README)
 
     print(
-        f"total={stats['total']} active={stats['active']} "
-        f"longest_streak={stats['longest_streak']} current={stats['current_streak']} "
-        f"longest_break={stats['longest_break']} "
-        f"peak={stats['peak_count']} on {stats['peak_date']}"
+        f"total={stats['total']} active={stats['active']} streak={stats['longest_streak']} "
+        f"break={stats['longest_break']} peak={stats['peak_count']} on {stats['peak_date']} "
+        f"(frame {stats['peak_frame']}) followers={stats['followers']} stars={stats['stars']} "
+        f"since={stats['since']}"
     )
+    print("changed: " + (", ".join(changed) if changed else "nothing"))
 
 
 if __name__ == "__main__":
