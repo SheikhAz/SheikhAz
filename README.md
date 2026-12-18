@@ -1,19 +1,24 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/breakdown-hero-dark.svg">
-  <img alt="Shiekh Azmatulla: Backend Developer | Python, Django, DRF | PostgreSQL | DevOPS |  ML ENGINEER. A visual-effects shot breakdown: a city with one tower for every day of the last year, as tall as that day was busy, shown as wireframe, clay, normals and depth passes and then the final sunset beauty pass, with the name as the title. 1,121 contributions on 214 active days." src="./assets/breakdown-hero-light.svg" width="100%">
+  <img alt="Shiekh Azmatulla: Backend Developer | Python, Django, DRF | PostgreSQL | DevOPS |  ML ENGINEER. A visual-effects shot breakdown: a city with one tower for every day of the last year, as tall as that day was busy, shown as wireframe, clay, normals and depth passes and then the final sunset beauty pass, with the name as the title." src="./assets/breakdown-hero-light.svg" width="100%">
 </picture>
 </p>
 
 <p align="center"><b>Shiekh Azmatulla</b> · AZZY · Backend Developer | Python, Django, DRF | PostgreSQL | DevOPS |  ML ENGINEER</p>
 <p align="center"><img src="https://komarev.com/ghpvc/?username=SheikhAz&label=Profile%20views&color=30363D&style=for-the-badge" alt="Profile views" height="28"> <a href="https://entergym.in/"><img src="./assets/links/website.svg" alt="entergym.in" height="28"></a> <a href="mailto:shiekazmatulla@gmail.com"><img src="./assets/links/email.svg" alt="shiekazmatulla@gmail.com" height="28"></a></p>
 
+#### Live stats
+
+<p align="center"><img src="./assets/live-stats.svg" alt="Live GitHub contribution stats" width="100%"></p>
+<p align="center"><b><!--CONTRIB-->1,144<!--/CONTRIB--></b> contributions in the last year</p>
+
 #### Comp script
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/breakdown-script-dark.svg">
-  <img alt="Comp script: the last year is the background plate, frames 1001 to 1365, with Machine-Learning-Models, BrewCast-Machine-Learning-Model, Toronto-ferry-demand-forecasting, CloudKeeper merged over it, then graded, written out as v214 and viewed. Render log: 1,144 contributions on 214 active days, longest streak 63 days, longest break 18 days, peak day June 25 with 19, 1 followers, 2 stars, on GitHub since 2024. Languages: Jupyter Notebook 64%, Python 10%, HTML 10%, JavaScript 8%, CSS 6%, TypeScript 1%." src="./assets/breakdown-script-light.svg" width="100%">
+  <img alt="Comp script: the last year is the background plate, with Machine-Learning-Models, BrewCast-Machine-Learning-Model, Toronto-ferry-demand-forecasting, CloudKeeper merged over it, then graded and written out. Languages: Jupyter Notebook 64%, Python 10%, HTML 10%, JavaScript 8%, CSS 6%, TypeScript 1%." src="./assets/breakdown-script-light.svg" width="100%">
 </picture>
 </p>
 
